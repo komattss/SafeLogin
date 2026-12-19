@@ -1,0 +1,27 @@
+[package]
+name = "safelogin-kampus"
+version = "1.0.0"
+edition = "2021"
+description = "SafeLogin Kampus - aplikasi CLI autentikasi dan alat kriptografi sederhana (Argon2id, SHA-256, HMAC-SHA-256, Vigenere Cipher)."
+publish = false
+
+[lib]
+name = "safelogin_kampus"
+path = "src/lib.rs"
+
+[[bin]]
+name = "safelogin"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+argon2 = "0.5"
+hmac = "0.12"
+rand_core = { version = "0.6", features = ["getrandom"] }
+rpassword = "7.4"
+rusqlite = { version = "0.32", features = ["bundled"] }
+sha2 = "0.10"
+thiserror = "2.0"
+
+[dev-dependencies]
+tempfile = "3"

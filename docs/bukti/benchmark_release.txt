@@ -1,0 +1,20 @@
+
+SafeLogin Kampus - Benchmark Kinerja
+Versi        : 1.0.0
+Profil build : release
+Platform     : windows / x86_64
+Metode       : rata-rata dan median per iterasi; throughput = total byte / total waktu.
+
+  Operasi                          Ukuran     Iterasi   Rata-rata (ms)   Median (ms)   Throughput (MiB/s)
+  ----------------------------------------------------------------------------------------------------------
+  Argon2id - hash                  password         5           24.418        24.676                    -
+  Argon2id - verifikasi            password         5           23.192        23.429                    -
+  SHA-256 - hash teks/byte         1.0 MiB         20            0.680         0.675              1470.22
+  SHA-256 - hash file (streaming)  8.0 MiB          3           11.528         7.466               693.96
+  HMAC-SHA-256 - generate          512.0 KiB       20            0.357         0.339              1401.25
+  HMAC-SHA-256 - verifikasi        512.0 KiB       20            0.347         0.337              1442.98
+  Vigenere - enkripsi              256.1 KiB       20            0.822         0.810               304.33
+  Vigenere - dekripsi              256.1 KiB       20            0.870         0.881               287.50
+
+Catatan: hasil bergantung pada perangkat keras. Benchmark tidak membuka database
+dan tidak memakai data akun.

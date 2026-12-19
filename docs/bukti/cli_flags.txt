@@ -1,0 +1,54 @@
+=== --help ===
+SafeLogin Kampus 1.0.0
+Aplikasi CLI autentikasi multi-user dan alat kriptografi (offline).
+
+Cara pakai:
+  C:\SPACE\SafeLogin\target\release\safelogin.exe              Menjalankan aplikasi interaktif
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --benchmark  Menjalankan pengukuran kinerja
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --help       Menampilkan bantuan ini
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --version    Menampilkan versi aplikasi
+
+Variabel lingkungan:
+  SAFELOGIN_DB_PATH      Lokasi file database SQLite (default: safelogin.db)
+exit=0
+
+=== --version ===
+safelogin 1.0.0 (SafeLogin Kampus)
+exit=0
+
+=== argumen tidak dikenal ===
+[GAGAL] Argumen tidak dikenal: '--tidak-ada'. Gunakan --help untuk bantuan.
+
+SafeLogin Kampus 1.0.0
+Aplikasi CLI autentikasi multi-user dan alat kriptografi (offline).
+
+Cara pakai:
+  C:\SPACE\SafeLogin\target\release\safelogin.exe              Menjalankan aplikasi interaktif
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --benchmark  Menjalankan pengukuran kinerja
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --help       Menampilkan bantuan ini
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --version    Menampilkan versi aplikasi
+
+Variabel lingkungan:
+  SAFELOGIN_DB_PATH      Lokasi file database SQLite (default: safelogin.db)
+exit=2
+
+=== dua argumen ===
+[GAGAL] Hanya satu argumen yang didukung. Gunakan --help untuk bantuan.
+
+SafeLogin Kampus 1.0.0
+Aplikasi CLI autentikasi multi-user dan alat kriptografi (offline).
+
+Cara pakai:
+  C:\SPACE\SafeLogin\target\release\safelogin.exe              Menjalankan aplikasi interaktif
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --benchmark  Menjalankan pengukuran kinerja
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --help       Menampilkan bantuan ini
+  C:\SPACE\SafeLogin\target\release\safelogin.exe --version    Menampilkan versi aplikasi
+
+Variabel lingkungan:
+  SAFELOGIN_DB_PATH      Lokasi file database SQLite (default: safelogin.db)
+exit=2
+
+=== --benchmark dengan SAFELOGIN_DB_PATH ke file yang belum ada ===
+exit=0
+database_dibuat=tidak
+output_baris=20

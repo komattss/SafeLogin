@@ -1,0 +1,86 @@
+﻿# Log smoke test end-to-end (database sementara)
+
+- Tanggal eksekusi: 18 Desember 2026 (waktu lokal); timestamp aktivitas pada database tercatat 2026-12-17 17:09:39 UTC.
+- Perintah: `target\release\safelogin.exe` dengan stdin dialihkan dari file (mode non-TTY, tanpa masking input rahasia).
+- Exit code: `0`.
+- Database: file sementara `%TEMP%\opencode\smoke_safelogin.db` melalui `SAFELOGIN_DB_PATH`; file `safelogin.db` milik pengguna di root project tidak dibuka dan tidak diubah.
+- Hash Argon2id yang ditampilkan di bawah sengaja tidak disalin ke log ini (nilainya acak per eksekusi).
+
+## Ringkasan output penting
+
+### Registrasi dan login
+
+```text
+Username: Password (tidak ditampilkan): Konfirmasi password (tidak ditampilkan): [BERHASIL] Registrasi berhasil untuk username 'smoke_user'. Silakan login.
+Username: Password (tidak ditampilkan): [BERHASIL] Login berhasil. Selamat datang, smoke_user!
+```
+
+### Argon2id hash
+
+```text
+Password yang akan di-hash (tidak ditampilkan): [BERHASIL] Hash Argon2id berhasil dibuat:
+  $argon2id$v=19$m=19456,t=2,p=1$<salt_base64>$<hash_base64>
+```
+
+### SHA-256 teks (`abc`)
+
+```text
+[BERHASIL] SHA-256 (hexadecimal):
+  ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+```
+
+### HMAC-SHA-256 generate, verifikasi valid, verifikasi tidak valid
+
+```text
+Pesan: Secret key (tidak ditampilkan): [BERHASIL] HMAC-SHA-256 (hexadecimal):
+  5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843
+Pesan: Secret key (tidak ditampilkan): Nilai HMAC yang akan diverifikasi (64 hex): [BERHASIL] HMAC VALID: pesan dan secret key cocok dengan nilai HMAC.
+Pesan: Secret key (tidak ditampilkan): Nilai HMAC yang akan diverifikasi (64 hex): [PERINGATAN] HMAC TIDAK VALID: pesan, secret key, atau nilai HMAC tidak cocok.
+```
+
+### Vigenere enkripsi dan dekripsi
+
+```text
+Plaintext: Kunci Vigenere (tidak ditampilkan): [BERHASIL] Hasil enkripsi:
+  Lxfopv ef rnhr!
+Ciphertext: Kunci Vigenere (tidak ditampilkan): [BERHASIL] Hasil dekripsi:
+  Attack at dawn!
+```
+
+### Vigenere Cipher - Kriptanalisis
+
+```text
+Ciphertext: [BERHASIL] Kriptanalisis berhasil:
+  Jumlah huruf     : 373
+  Panjang kunci    : 11
+  Kunci terdeteksi : KRIPTOGRAFI
+  Model bahasa     : Inggris
+  Plaintext hasil dekripsi:
+  The quick brown fox jumps over the lazy dog while the curious cat watches from the window and wonders why the dog is always in such a hurry every single morning before breakfast. Cryptography is the practice and study of techniques for secure communication in the presence of adversarial behavior, and classical ciphers such as the Vigenere cipher are excellent subjects for understanding how frequency analysis can break weak encryption schemes.
+```
+
+### Activity History (sesi `smoke_user`)
+
+```text
+  1    2026-12-17 17:09:39.565  Alat kriptografi: Vigenere Cipher (kriptanalisis)
+  2    2026-12-17 17:09:39.563  Alat kriptografi: Vigenere Cipher (dekripsi)
+  3    2026-12-17 17:09:39.562  Alat kriptografi: Vigenere Cipher (enkripsi)
+  4    2026-12-17 17:09:39.560  Alat kriptografi: HMAC-SHA-256 (verifikasi)
+  5    2026-12-17 17:09:39.559  Alat kriptografi: HMAC-SHA-256 (verifikasi)
+  6    2026-12-17 17:09:39.557  Alat kriptografi: HMAC-SHA-256 (generate)
+  7    2026-12-17 17:09:39.554  Alat kriptografi: SHA-256 (teks)
+  8    2026-12-17 17:09:39.551  Alat kriptografi: Argon2id (hash)
+  9    2026-12-17 17:09:39.521  Login
+  10   2026-12-17 17:09:39.491  Registrasi akun
+
+[INFO] Total 10 aktivitas. Hanya riwayat milik akun Anda yang ditampilkan.
+```
+
+Dua baris `HMAC-SHA-256 (verifikasi)` membuktikan bahwa verifikasi yang `HMAC VALID` maupun `HMAC TIDAK VALID` sama-sama tercatat selama format input valid.
+
+### Logout dan keluar
+
+```text
+[BERHASIL] Logout berhasil. Sampai jumpa, smoke_user!
+[INFO] Terima kasih telah menggunakan SafeLogin Kampus. Sampai jumpa!
+```

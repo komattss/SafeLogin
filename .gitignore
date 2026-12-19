@@ -1,0 +1,19 @@
+# Build output
+/target/
+
+# Database lokal aplikasi (jangan pernah di-commit karena berisi data akun)
+/safelogin.db
+/safelogin.db-*
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Environment & editor
+.env
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

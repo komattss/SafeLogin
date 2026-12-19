@@ -1,0 +1,70 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running unittests src\lib.rs (target\debug\build\safelogin-kampus/e123d83566640859\out\safelogin_kampus-e123d83566640859.exe)
+
+running 9 tests
+test benchmark::tests::byte_sizes_are_formatted_readably ... ok
+test benchmark::tests::statistics_average_and_median_are_correct ... ok
+test benchmark::tests::throughput_uses_total_bytes_and_total_time ... ok
+test cli::tests::empty_arguments_start_interactive_mode ... ok
+test cli::tests::recognized_flags_map_to_commands ... ok
+test cli::tests::unknown_or_extra_arguments_are_rejected ... ok
+test cli::tests::usage_mentions_supported_flags ... ok
+test crypto::hmac::tests::rfc4231_test_case_3_binary_key_and_data ... ok
+test crypto::hmac::tests::rfc4231_test_case_6_key_larger_than_block_size ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\safelogin-kampus/01a0bced3f7e2e3c\out\safelogin-01a0bced3f7e2e3c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\auth_database.rs (target\debug\build\safelogin-kampus/a402c764c6bce410\out\auth_database-a402c764c6bce410.exe)
+
+running 9 tests
+test profile_data_can_be_read_and_logout_is_recorded ... ok
+test registration_validates_username_and_password ... ok
+test login_rejects_wrong_password_unknown_user_and_empty_input ... ok
+test register_and_login_successfully ... ok
+test duplicate_username_is_rejected_case_insensitively ... ok
+test passwords_are_hashed_and_data_persists_across_database_reopen ... ok
+test activity_logs_and_data_access_are_isolated_per_user ... ok
+test change_username_requires_current_password_and_unique_username ... ok
+test change_password_requires_current_password_confirmation_and_policy ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.03s
+
+     Running tests\crypto.rs (target\debug\build\safelogin-kampus/b1a3d7bb026686c7\out\crypto-b1a3d7bb026686c7.exe)
+
+running 21 tests
+test vigenere_key_is_case_insensitive_but_must_contain_letters_only ... ok
+test hmac_matches_rfc4231_test_case_1 ... ok
+test hmac_matches_rfc4231_test_case_2 ... ok
+test sha256_file_handles_empty_file_and_missing_file ... ok
+test sha256_hashes_utf8_and_arbitrary_bytes ... ok
+test sha256_matches_standard_vectors ... ok
+test vigenere_cryptanalysis_rejects_empty_and_short_text ... ok
+test vigenere_cryptanalysis_recovers_english_key_and_plaintext ... ok
+test vigenere_matches_standard_vector ... ok
+test vigenere_preserves_case_and_non_alphabetic_characters ... ok
+test hmac_rejects_empty_input_and_invalid_expected_format ... ok
+test hmac_verification_is_case_insensitive_and_detects_tampering ... ok
+test vigenere_rejects_empty_text ... ok
+test sha256_file_hashes_streaming_large_file ... ok
+test vigenere_roundtrip_with_digits_punctuation_and_unicode ... ok
+test vigenere_wraps_key_for_long_text_and_known_mixed_vector ... ok
+test vigenere_cryptanalysis_accepts_lowercase_ciphertext_and_short_key ... ok
+test vigenere_cryptanalysis_recovers_indonesian_key_and_preserves_formatting ... ok
+test argon2id_rejects_empty_and_invalid_input ... ok
+test argon2id_hash_is_encoded_and_verifies ... ok
+test argon2id_uses_unique_random_salt_for_each_hash ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.71s
+
+   Doc-tests safelogin_kampus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
